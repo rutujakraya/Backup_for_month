@@ -1,0 +1,15 @@
+how to run 
+
+Activate Virtual Environment: source venv/bin/activate
+
+Check PostgreSQL Running: pg_isready 
+Check Database Exists: psql -l
+Test DB Connection: psql reporting_ai
+Check Ollama Running: ollama list (if not running then : ollama serve)
+Start FastAPI Server: uvicorn main:app --reload
+
+http://127.0.0.1:8000/report/item_6_month_trend
+http://127.0.0.1:8000/download/vendor_share
+
+UI available at: http://127.0.0.1:8000/ui/index.html
+                 http://127.0.0.1:8000/ui/index.html

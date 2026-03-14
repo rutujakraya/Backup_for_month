@@ -1,0 +1,284 @@
+{
+    "report_id": "purchase_quantity_trend",
+    "plan": {
+        "report_id": "purchase_quantity_trend",
+        "name": "Purchase Quantity Trend",
+        "domain": "item",
+        "metrics": [
+            "total_purchase_qty",
+            "total_issued_qty",
+            "current_stock",
+            "lowest_stock",
+            "highest_stock"
+        ],
+        "group_by": [
+            "vendor",
+            "department",
+            "store",
+            "month"
+        ],
+        "facts": [
+            "kpis",
+            "trend",
+            "distribution"
+        ],
+        "charts": [
+            "vendor_purchase_bar",
+            "department_issuance_bar",
+            "store_stock_pie",
+            "monthly_purchase_line"
+        ]
+    },
+    "facts": {
+        "kpis": {
+            "total_purchase_qty": 48000.0,
+            "total_issued_qty": 41200.0,
+            "current_stock": 6800.0,
+            "lowest_stock": 520.0,
+            "highest_stock": 9200.0
+        },
+        "trend": [
+            {
+                "month": "2025-09-01 00:00:00",
+                "total_purchase_qty": 4200.0
+            },
+            {
+                "month": "2025-10-01 00:00:00",
+                "total_purchase_qty": 5000.0
+            },
+            {
+                "month": "2025-11-01 00:00:00",
+                "total_purchase_qty": 6500.0
+            },
+            {
+                "month": "2025-12-01 00:00:00",
+                "total_purchase_qty": 7800.0
+            },
+            {
+                "month": "2026-01-01 00:00:00",
+                "total_purchase_qty": 8600.0
+            },
+            {
+                "month": "2026-02-01 00:00:00",
+                "total_purchase_qty": 9200.0
+            },
+            {
+                "month": "2026-03-01 00:00:00",
+                "total_purchase_qty": 6700.0
+            }
+        ],
+        "distributions": {
+            "vendor": [
+                {
+                    "vendor": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+                    "total_purchase_qty": 18700.0
+                },
+                {
+                    "vendor": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+                    "total_purchase_qty": 13600.0
+                },
+                {
+                    "vendor": "cccccccc-cccc-cccc-cccc-cccccccccccc",
+                    "total_purchase_qty": 15700.0
+                }
+            ],
+            "department": [
+                {
+                    "department": "Maintenance",
+                    "total_issued_qty": 10800.0
+                },
+                {
+                    "department": "Production",
+                    "total_issued_qty": 19200.0
+                },
+                {
+                    "department": "Quality Control",
+                    "total_issued_qty": 5200.0
+                },
+                {
+                    "department": "R&D",
+                    "total_issued_qty": 6000.0
+                }
+            ],
+            "store": [
+                {
+                    "store": "Plant A Store",
+                    "current_stock": 3200.0
+                },
+                {
+                    "store": "Plant B Store",
+                    "current_stock": 2100.0
+                },
+                {
+                    "store": "Central Warehouse",
+                    "current_stock": 1500.0
+                }
+            ]
+        }
+    },
+    "charts": [
+        {
+            "type": "line",
+            "title": "Monthly Purchase Trend",
+            "description": "Total purchase quantity by month",
+            "x": "month",
+            "y": "total_purchase_qty",
+            "data": [
+                {
+                    "month": "2025-09-01 00:00:00",
+                    "total_purchase_qty": 4200.0
+                },
+                {
+                    "month": "2025-10-01 00:00:00",
+                    "total_purchase_qty": 5000.0
+                },
+                {
+                    "month": "2025-11-01 00:00:00",
+                    "total_purchase_qty": 6500.0
+                },
+                {
+                    "month": "2025-12-01 00:00:00",
+                    "total_purchase_qty": 7800.0
+                },
+                {
+                    "month": "2026-01-01 00:00:00",
+                    "total_purchase_qty": 8600.0
+                },
+                {
+                    "month": "2026-02-01 00:00:00",
+                    "total_purchase_qty": 9200.0
+                },
+                {
+                    "month": "2026-03-01 00:00:00",
+                    "total_purchase_qty": 6700.0
+                }
+            ]
+        },
+        {
+            "type": "horizontal_bar",
+            "title": "Vendor Purchase Distribution",
+            "description": "Total purchase quantity by vendor",
+            "x": "total_purchase_qty",
+            "y": "vendor",
+            "data": [
+                {
+                    "vendor": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+                    "total_purchase_qty": 18700.0
+                },
+                {
+                    "vendor": "cccccccc-cccc-cccc-cccc-cccccccccccc",
+                    "total_purchase_qty": 15700.0
+                },
+                {
+                    "vendor": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+                    "total_purchase_qty": 13600.0
+                }
+            ]
+        },
+        {
+            "type": "donut",
+            "title": "Vendor Market Share",
+            "dimension": "vendor",
+            "metric": "total_purchase_qty",
+            "data": [
+                {
+                    "vendor": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+                    "total_purchase_qty": 18700.0,
+                    "percentage": 38.96
+                },
+                {
+                    "vendor": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+                    "total_purchase_qty": 13600.0,
+                    "percentage": 28.33
+                },
+                {
+                    "vendor": "cccccccc-cccc-cccc-cccc-cccccccccccc",
+                    "total_purchase_qty": 15700.0,
+                    "percentage": 32.71
+                }
+            ]
+        },
+        {
+            "type": "bar",
+            "title": "Department-wise Issuance",
+            "description": "Total material issued to each department",
+            "x": "department",
+            "y": "total_issued_qty",
+            "data": [
+                {
+                    "department": "Production",
+                    "total_issued_qty": 19200.0
+                },
+                {
+                    "department": "Maintenance",
+                    "total_issued_qty": 10800.0
+                },
+                {
+                    "department": "R&D",
+                    "total_issued_qty": 6000.0
+                },
+                {
+                    "department": "Quality Control",
+                    "total_issued_qty": 5200.0
+                }
+            ]
+        },
+        {
+            "type": "donut",
+            "title": "Store Stock Distribution",
+            "dimension": "store",
+            "metric": "current_stock",
+            "data": [
+                {
+                    "store": "Plant A Store",
+                    "current_stock": 3200.0,
+                    "percentage": 47.06
+                },
+                {
+                    "store": "Plant B Store",
+                    "current_stock": 2100.0,
+                    "percentage": 30.88
+                },
+                {
+                    "store": "Central Warehouse",
+                    "current_stock": 1500.0,
+                    "percentage": 22.06
+                }
+            ]
+        },
+        {
+            "type": "bar",
+            "title": "Stock Level Range",
+            "description": "Minimum, current, and maximum stock levels",
+            "x": "level_type",
+            "y": "quantity",
+            "data": [
+                {
+                    "level_type": "Minimum Stock",
+                    "quantity": 520.0,
+                    "color": "#ff6b6b"
+                },
+                {
+                    "level_type": "Current Stock",
+                    "quantity": 6800.0,
+                    "color": "#4ecdc4"
+                },
+                {
+                    "level_type": "Maximum Stock",
+                    "quantity": 9200.0,
+                    "color": "#95e1d3"
+                }
+            ]
+        }
+    ],
+    "insights": [
+        "Vendor aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa is the primary supplier, contributing 39.0% of total purchases (18700.0 units).",
+        "The Production department is the largest consumer, accounting for 46.6% of total issuances (19200.0 units).",
+        "Store Plant A Store holds the highest inventory, maintaining 47.1% of total stock (3200.0 units).",
+        "Purchase activity shows an upward trend, with monthly quantities increasing by 56.1% from early to recent periods."
+    ],
+    "recommendations": [
+        "Anticipate increasing demand and adjust procurement plans accordingly."
+    ],
+    "narrative": ""
+}

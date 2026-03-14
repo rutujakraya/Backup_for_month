@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@media print {
+  body {
+    background: white !important;
+  }
+  .min-h-screen {
+    min-height: auto !important;
+  }
+  .shadow-md {
+    box-shadow: none !important;
+  }
+  .bg-gray-100 {
+    background: white !important;
+  }
+}

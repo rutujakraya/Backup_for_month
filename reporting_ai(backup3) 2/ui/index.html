@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Reporting AI - Analytics Dashboard</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  margin: 0;
+  padding: 20px 40px;
+  background: #f8f9fa;
+  color: #333;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Report Controls */
+.report-controls {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 30px;
+  align-items: center;
+}
+
+.report-controls select {
+  padding: 8px 12px;
+  font-size: 14px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: white;
+  cursor: pointer;
+}
+
+.report-controls button {
+  padding: 10px 24px;
+  font-size: 14px;
+  background: #0074d9;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.report-controls button:hover {
+  background: #0056a8;
+}
+
+/* Report Header */
+.report-header {
+  background: white;
+  padding: 30px 30px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  margin-bottom: 30px;
+  border-left: 4px solid #0074d9;
+}
+
+.report-header h1 {
+  margin: 0 0 10px 0;
+  font-size: 28px;
+  color: #0074d9;
+}
+
+.report-header p {
+  margin: 8px 0;
+  color: #666;
+  font-size: 14px;
+}
+
+/* Report Section */
+.report-section {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  margin-bottom: 30px;
+}
+
+.report-section h2 {
+  margin: 0 0 20px 0;
+  font-size: 20px;
+  color: #333;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 15px;
+}
+
+/* KPI Cards Container */
+.kpi-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.kpi-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  border-radius: 6px;
+}
+
+.kpi-card.alt1 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+.kpi-card.alt2 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+.kpi-card.alt3 { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+.kpi-card.alt4 { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+
+.kpi-card .kpi-label {
+  font-size: 12px;
+  opacity: 0.9;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.kpi-card .kpi-value {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Chart Grid */
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.chart-container {
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  text-align: center;
+}
+
+.chart-container h3 {
+  margin: 0 0 15px 0;
+  font-size: 16px;
+  color: #333;
+  text-align: left;
+}
+
+.chart-container svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Insights Box */
+.insights-container {
+  background: #f0f7ff;
+  border-left: 4px solid #0074d9;
+  padding: 20px;
+  border-radius: 4px;
+  margin-top: 20px;
+}
+
+.insights-container ul {
+  margin: 0;
+  padding-left: 20px;
+  list-style: none;
+}
+
+.insights-container li {
+  padding: 8px 0;
+  font-size: 14px;
+  line-height: 1.6;
+  position: relative;
+  padding-left: 18px;
+}
+
+.insights-container li:before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #0074d9;
+  font-weight: bold;
+}
+
+/* Narrative Section */
+.narrative-section {
+  margin-top: 20px;
+}
+
+.narrative-section h3 {
+  margin: 20px 0 10px 0;
+  font-size: 16px;
+  color: #333;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 10px;
+}
+
+.narrative-section p {
+  margin: 10px 0;
+  line-height: 1.6;
+  color: #555;
+  font-size: 14px;
+}
+
+/* Recommendations List */
+.recommendations-container {
+  background: #f5f9ff;
+  padding: 20px;
+  border-radius: 4px;
+  margin-top: 20px;
+}
+
+.recommendations-container ul {
+  margin: 0;
+  padding-left: 20px;
+  list-style: none;
+}
+
+.recommendations-container li {
+  padding: 8px 0;
+  font-size: 14px;
+  line-height: 1.6;
+  position: relative;
+  padding-left: 18px;
+}
+
+.recommendations-container li:before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #43e97b;
+  font-weight: bold;
+}
+
+/* Summary Box */
+.summary-box {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #999;
+}
+
+.empty-state p {
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  body {
+    padding: 15px 20px;
+  }
+  
+  .report-header {
+    padding: 20px;
+  }
+  
+  .report-section {
+    padding: 20px;
+  }
+  
+  .report-header h1 {
+    font-size: 22px;
+  }
+  
+  .chart-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .kpi-container {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  
+  <!-- Report Controls -->
+  <div class="report-controls">
+    <label style="font-weight: 600;">Select Report:</label>
+    <select id="reportSelect">
+      <option value="purchase_quantity_trend">Purchase Quantity Trend</option>
+    </select>
+    <button onclick="loadReport()">Generate Report</button>
+  </div>
+
+  <!-- Report Content -->
+  <div id="reportContainer">
+    <div class="empty-state">
+      <p>Click "Generate Report" to load the analytics dashboard</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+
+/* ===== SVG CHART GENERATORS ===== */
+
+function svgLineChart(data, width, height, title) {
+  width = width || 500;
+  height = height || 280;
+  
+  if (!data || data.length === 0) return null;
+  
+  const pad = 50;
+  const chartWidth = width - 2 * pad;
+  const chartHeight = height - 2 * pad;
+  
+  const months = data.map(d => d.month);
+  const values = data.map(d => d.total_purchase_qty || 0);
+  
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const range = max - min || 1;
+  
+  const step = chartWidth / (months.length - 1 || 1);
+  
+  const points = values.map((v, i) => {
+    return `${pad + i * step},${pad + chartHeight * (1 - (v - min) / range)}`;
+  }).join(" ");
+  
+  const yGridLines = 4;
+  const gridLines = [];
+  for (let i = 0; i <= yGridLines; i++) {
+    const y = pad + (chartHeight / yGridLines) * i;
+    const val = Math.round(max - (max - min) * (i / yGridLines));
+    gridLines.push(`<line x1="${pad}" y1="${y}" x2="${width - pad}" y2="${y}" stroke="#f0f0f0" stroke-width="1"/>`);
+    gridLines.push(`<text x="${pad - 10}" y="${y + 4}" font-size="11" text-anchor="end" fill="#999">${val}</text>`);
+  }
+  
+  const xLabels = months.map((m, i) => {
+    return `<text x="${pad + i * step}" y="${height - pad + 20}" font-size="11" text-anchor="middle" fill="#666">${m.substring(0, 7)}</text>`;
+  }).join("");
+  
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${width}' height='${height}'>
+    <rect width='${width}' height='${height}' fill='white'/>
+    ${gridLines.join("")}
+    <line x1="${pad}" y1="${pad}" x2="${pad}" y2="${height - pad}" stroke="#333" stroke-width="2"/>
+    <line x1="${pad}" y1="${height - pad}" x2="${width - pad}" y2="${height - pad}" stroke="#333" stroke-width="2"/>
+    <polyline fill="none" stroke="#0074d9" stroke-width="3" stroke-linecap="round" points="${points}"/>
+    <circle cx="${pad}" cy="${height - pad + chartHeight * (1 - (values[0] - min) / range)}" r="4" fill="#0074d9"/>
+    ${xLabels}
+    <text x="${width / 2}" y="${height - 5}" font-size="12" text-anchor="middle" fill="#999">Month</text>
+  </svg>`;
+  
+  return svg;
+}
+
+function svgBarChart(data, width, height, title, xKey='x', yKey='y', orientation='vertical') {
+  width = width || 500;
+  height = height || 280;
+
+  if (!data || (Array.isArray(data) && data.length === 0)) return null;
+
+  const pad = 50;
+  const chartWidth = width - 2 * pad;
+  const chartHeight = height - 2 * pad;
+
+  let labels = [];
+  let values = [];
+
+  if (Array.isArray(data)) {
+    data.forEach(item => {
+      const lbl = item[xKey] || '';
+      const val = Number(item[yKey] || 0);
+      if (!isNaN(val)) {
+        labels.push(lbl);
+        values.push(val);
+      }
+    });
+  } else {
+    labels = Object.keys(data).slice(0, 8);
+    values = labels.map(k => Number(data[k] || 0));
+  }
+
+  if (labels.length === 0) return null;
+
+  const max = Math.max(...values);
+  if (!isFinite(max) || max === 0) return null;
+
+  const barCount = labels.length;
+  const barWidth = orientation === 'vertical' ? chartWidth / (barCount * 1.5) : chartHeight / (barCount * 1.5);
+  const barGap = barWidth * 0.3;
+
+  const bars = [];
+  labels.forEach((label, i) => {
+    const val = values[i];
+    let x, y, w, h;
+    if (orientation === 'vertical') {
+      const barHeight = (val / max) * chartHeight;
+      x = pad + i * (barWidth + barGap) + barGap / 2;
+      y = height - pad - barHeight;
+      w = barWidth;
+      h = barHeight;
+    } else {
+      const barLen = (val / max) * chartWidth;
+      x = pad;
+      y = pad + i * (barWidth + barGap) + barGap / 2;
+      w = barLen;
+      h = barWidth * 0.7;
+    }
+    bars.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#0074d9" rx="3"/>`);
+    if (orientation === 'vertical') {
+      bars.push(`<text x="${x + barWidth / 2}" y="${height - pad + 20}" font-size="10" text-anchor="middle" fill="#666">${label}</text>`);
+      bars.push(`<text x="${x + barWidth / 2}" y="${y - 5}" font-size="10" text-anchor="middle" fill="#333">${val}</text>`);
+    } else {
+      bars.push(`<text x="${pad - 10}" y="${y + barWidth / 2 + 5}" font-size="11" text-anchor="end" fill="#333">${label}</text>`);
+      bars.push(`<text x="${x + w + 5}" y="${y + barWidth / 2 + 5}" font-size="11" fill="#666">${val}</text>`);
+    }
+  });
+
+  const gridLines = [];
+  if (orientation === 'vertical') {
+    for (let i = 1; i <= 4; i++) {
+      const y = height - pad - (chartHeight / 4) * i;
+      const val = Math.round((max / 4) * i);
+      gridLines.push(`<line x1="${pad}" y1="${y}" x2="${width - pad}" y2="${y}" stroke="#f0f0f0" stroke-width="1"/>`);
+      gridLines.push(`<text x="${pad - 10}" y="${y + 4}" font-size="11" text-anchor="end" fill="#999">${val}</text>`);
+    }
+  } else {
+    for (let i = 1; i <= 4; i++) {
+      const x = pad + (chartWidth / 4) * i;
+      const val = Math.round((max / 4) * i);
+      gridLines.push(`<line x1="${x}" y1="${pad}" x2="${x}" y2="${height - pad}" stroke="#f0f0f0" stroke-width="1"/>`);
+      gridLines.push(`<text x="${x}" y="${pad - 10}" font-size="10" text-anchor="middle" fill="#999">${val}</text>`);
+    }
+  }
+
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${width}' height='${height}'>
+    <rect width='${width}' height='${height}' fill='white'/>
+    ${gridLines.join("")}
+    <line x1="${pad}" y1="${pad}" x2="${pad}" y2="${height - pad}" stroke="#333" stroke-width="2"/>
+    <line x1="${pad}" y1="${height - pad}" x2="${width - pad}" y2="${height - pad}" stroke="#333" stroke-width="2"/>
+    ${bars.join("")}
+    <text x="${width / 2}" y="${height - 5}" font-size="12" text-anchor="middle" fill="#999">${orientation==='vertical'?'Category':'Value'}</text>
+  </svg>`;
+
+  return svg;
+}
+
+function svgHorizontalBarChart(data, width, height, title, xKey='x', yKey='y') {
+  // delegate to svgBarChart with orientation
+  return svgBarChart(data, width, height, title, xKey, yKey, 'horizontal');
+}
+
+function svgDonutChart(data, width, height, title) {
+  // data may be an object mapping label->value or an array of rows
+  width = width || 500;
+  height = height || 320;
+
+  if (!data) return null;
+
+  let mapping = {};
+  if (Array.isArray(data)) {
+    // expect rows with a dimension key and a metric key (plus optional percentage)
+    if (data.length === 0) return null;
+    // find keys (exclude percentage)
+    const sample = data[0];
+    const keys = Object.keys(sample).filter(k => k !== "percentage");
+    if (keys.length < 2) return null;
+    const dimKey = keys[0];
+    const metricKey = keys[1];
+    data.forEach(r => {
+      const label = r[dimKey] || "";
+      const val = parseFloat(r[metricKey]) || 0;
+      mapping[label] = (mapping[label] || 0) + val;
+    });
+  } else if (typeof data === 'object') {
+    mapping = data;
+  }
+
+  if (Object.keys(mapping).length === 0) return null;
+
+  const cx = width / 2;
+  const cy = height / 2 - 20;
+  const radius = Math.min(width, height) / 3;
+
+  const labels = Object.keys(mapping);
+  const values = labels.map(k => mapping[k] || 0);
+  const total = values.reduce((a, b) => a + b, 0);
+  
+  const colors = ["#0074d9", "#f5576c", "#43e97b", "#4facfe", "#fa709a", "#667eea"];
+  
+  const segments = [];
+  const legend = [];
+  
+  let currentAngle = -Math.PI / 2;
+  
+  labels.forEach((label, i) => {
+    const percentage = (values[i] / total) * 100;
+    const sliceAngle = (values[i] / total) * 2 * Math.PI;
+    
+    const x1 = cx + radius * Math.cos(currentAngle);
+    const y1 = cy + radius * Math.sin(currentAngle);
+    
+    const x2 = cx + radius * Math.cos(currentAngle + sliceAngle);
+    const y2 = cy + radius * Math.sin(currentAngle + sliceAngle);
+    
+    const largeArc = sliceAngle > Math.PI ? 1 : 0;
+    
+    const ix1 = cx + (radius * 0.6) * Math.cos(currentAngle);
+    const iy1 = cy + (radius * 0.6) * Math.sin(currentAngle);
+    const ix2 = cx + (radius * 0.6) * Math.cos(currentAngle + sliceAngle);
+    const iy2 = cy + (radius * 0.6) * Math.sin(currentAngle + sliceAngle);
+    
+    const pathData = `M ${cx} ${cy} L ${x1} ${y1} A ${radius} ${radius} 0 ${largeArc} 1 ${x2} ${y2} Z`;
+    const color = colors[i % colors.length];
+    
+    segments.push(`<path d="${pathData}" fill="${color}" stroke="white" stroke-width="2"/>`);
+    
+    const labelAngle = currentAngle + sliceAngle / 2;
+    const labelRadius = radius * 0.75;
+    const labelX = cx + labelRadius * Math.cos(labelAngle);
+    const labelY = cy + labelRadius * Math.sin(labelAngle);
+    
+    if (percentage > 5) {
+      segments.push(`<text x="${labelX}" y="${labelY}" font-size="11" text-anchor="middle" fill="white" font-weight="bold">${percentage.toFixed(0)}%</text>`);
+    }
+    
+    legend.push(`<g><rect x="20" y="${280 + i * 20}" width="12" height="12" fill="${color}" rx="2"/><text x="40" y="${292 + i * 20}" font-size="12" fill="#333">${label.substring(0, 15)}: ${values[i]}</text></g>`);
+    
+    currentAngle += sliceAngle;
+  });
+  
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${width}' height='${height}'>
+    <rect width='${width}' height='${height}' fill='white'/>
+    ${segments.join("")}
+    ${legend.join("")}
+  </svg>`;
+  
+  return svg;
+}
+
+/* ===== RENDER FUNCTIONS ===== */
+
+function renderHeader(data) {
+  const reportConfig = {
+    "purchase_quantity_trend": {
+      name: "Purchase Quantity Trend Report",
+      purpose: "Analyze procurement quantities, stock levels, and department consumption patterns."
+    }
+  };
+  
+  const config = reportConfig[data.report_id] || { name: data.report_id, purpose: "" };
+  const timestamp = new Date().toLocaleString();
+  
+  return `
+    <div class="report-header">
+      <h1>${config.name}</h1>
+      <p><strong>Purpose:</strong> ${config.purpose}</p>
+      <p><strong>Generated:</strong> ${timestamp}</p>
+      <button class="download-btn" onclick="downloadReport()">Download Report</button>
+    </div>
+  `;
+}
+
+function renderKPISection(kpis) {
+  const kpiList = Object.keys(kpis);
+  const gradients = ["", "alt1", "alt2", "alt3", "alt4"];
+  
+  const cards = kpiList.map((key, i) => {
+    const gradClass = gradients[i % gradients.length];
+    const friendlyName = key
+      .replace(/_/g, " ")
+      .split(" ")
+      .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(" ");
+    
+    return `
+      <div class="kpi-card ${gradClass}">
+        <div class="kpi-label">${friendlyName}</div>
+        <div class="kpi-value">${kpis[key].toLocaleString()}</div>
+      </div>
+    `;
+  }).join("");
+  
+  return `
+    <div class="report-section">
+      <h2>KPI Dashboard</h2>
+      <div class="kpi-container">
+        ${cards}
+      </div>
+    </div>
+  `;
+}
+
+function renderCharts(charts) {
+  if (!charts || charts.length === 0) {
+    return `<div class="report-section"><h2>Charts</h2><div class="empty-state"><p>No charts available</p></div></div>`;
+  }
+
+  const chartHTMLs = charts.map(chart => {
+    // validate dataset before rendering
+    const valid = Array.isArray(chart.data)
+      ? chart.data.every(d => d && typeof d === 'object')
+      : typeof chart.data === 'object';
+    if (!valid) return "";
+
+    let svgContent = "";
+    if (chart.type === "line") {
+      svgContent = svgLineChart(chart.data, 500, 280, chart.title);
+    } else if (chart.type === "bar") {
+      svgContent = svgBarChart(chart.data, 500, 280, chart.title, chart.x, chart.y, 'vertical');
+    } else if (chart.type === "horizontal_bar") {
+      svgContent = svgBarChart(chart.data, 500, 280, chart.title, chart.x, chart.y, 'horizontal');
+    } else if (chart.type === "donut") {
+      svgContent = svgDonutChart(chart.data, 500, 320, chart.title);
+    }
+
+    if (!svgContent) return "";
+
+    return `
+      <div class="chart-container">
+        <h3>${chart.title}</h3>
+        ${svgContent}
+      </div>
+    `;
+  }).join("");
+
+  return `
+    <div class="report-section">
+      <h2>Charts & Visualizations</h2>
+      <div class="chart-grid">
+        ${chartHTMLs}
+      </div>
+    </div>
+  `;
+}
+
+function renderInsights(insights) {
+  if (!insights || insights.length === 0) {
+    return "";
+  }
+  
+  const insightItems = insights.map(insight => `<li>${insight}</li>`).join("");
+  
+  return `
+    <div class="report-section">
+      <h2>Key Insights</h2>
+      <div class="insights-container">
+        <ul>
+          ${insightItems}
+        </ul>
+      </div>
+    </div>
+  `;
+}
+
+function parseNarrative(narrative) {
+  if (!narrative) return { sections: [], full: "" };
+
+  const lines = narrative.split("\n").filter(l => l.trim());
+}
+
+// --------------------------------------------------
+// Download helper
+// --------------------------------------------------
+function downloadReport() {
+  window.open(
+    "http://127.0.0.1:8000/download-report?item_id=639826b0-5ed9-4e4c-b5e5-59f53d5f4b05"
+  );
+}
+  const sections = [];
+  let currentSection = null;
+
+  const headingNames = [
+    "Executive Summary",
+    "Key Insights",
+    "Operational Analysis",
+    "Recommendations",
+    "Summary",
+  ];
+
+  lines.forEach(line => {
+    const trimmed = line.trim();
+    const isHeading = headingNames.some(h => trimmed.toLowerCase().startsWith(h.toLowerCase()));
+    if (isHeading) {
+      if (currentSection) sections.push(currentSection);
+      currentSection = { title: trimmed, content: [] };
+    } else if (currentSection) {
+      currentSection.content.push(trimmed);
+    } else {
+      if (!sections[0]) sections.push({ title: "Overview", content: [] });
+      sections[0].content.push(trimmed);
+    }
+  });
+
+  if (currentSection) sections.push(currentSection);
+  return { sections, full: narrative };
+
+
+function renderNarrative(narrative) {
+  if (!narrative) return "";
+  
+  const { sections } = parseNarrative(narrative);
+  
+  if (sections.length === 0) {
+    return `
+      <div class="report-section">
+        <h2>Analysis & Narrative</h2>
+        <div class="narrative-section">
+          <p>${narrative}</p>
+        </div>
+      </div>
+    `;
+  }
+  
+  const sectionHTML = sections.map(section => {
+    const content = section.content.join(" ");
+    return `
+      <h3>${section.title}</h3>
+      <p>${content}</p>
+    `;
+  }).join("");
+  
+  return `
+    <div class="report-section">
+      <h2>Analysis & Narrative</h2>
+      <div class="narrative-section">
+        ${sectionHTML}
+      </div>
+    </div>
+  `;
+}
+
+
+/* recommendations now come from API directly */
+function renderAPIRecommendations(recs) {
+  if (!recs || recs.length === 0) return "";
+  const recItems = recs.map(r => `<li>${r}</li>`).join("");
+  return `
+    <div class="report-section">
+      <h2>Recommendations</h2>
+      <div class="recommendations-container">
+        <ul>
+          ${recItems}
+        </ul>
+      </div>
+    </div>
+  `;
+}
+
+/* summary box no longer needed - narrative contains summary */
+function renderSummary(data) {
+  return "";
+}
+
+/* ===== MAIN RENDER FUNCTION ===== */
+
+function renderReport(data) {
+  if (!data || !data.facts) {
+    return `<div class="report-section"><div class="empty-state"><p>Invalid report data</p></div></div>`;
+  }
+  
+  const html = `
+    ${renderHeader(data)}
+    ${renderKPISection(data.facts.kpis || {})}
+    ${renderCharts(data.charts || [])}
+    ${renderInsights(data.insights || [])}
+    ${renderNarrative(data.narrative || "")}
+    ${renderAPIRecommendations(data.recommendations || [])}
+    <!-- summary handled within narrative -->
+  `;
+  
+  return html;
+}
+
+/* ===== LOAD REPORT FUNCTION ===== */
+
+async function loadReport() {
+  const reportId = document.getElementById("reportSelect").value;
+  const itemId = "639826b0-5ed9-4e4c-b5e5-59f53d5f4b05";
+  const url = `http://127.0.0.1:8000/report/${reportId}?item_id=${itemId}`;
+  
+  const container = document.getElementById("reportContainer");
+  container.innerHTML = "<div class='empty-state'><p>Loading report...</p></div>";
+  
+  try {
+    const res = await fetch(url);
+    
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
+    }
+    
+    const data = await res.json();
+    console.log("Report data:", data);
+    
+    container.innerHTML = renderReport(data);
+  } catch (err) {
+    console.error("Error loading report:", err);
+    container.innerHTML = `
+      <div class="report-section">
+        <div class="empty-state">
+          <p style="color: #c00;">Error loading report</p>
+          <p>${err.message}</p>
+          <p>Ensure server is running on http://127.0.0.1:8000</p>
+        </div>
+      </div>
+    `;
+  }
+}
+
+</script>
+
+</body>
+</html>

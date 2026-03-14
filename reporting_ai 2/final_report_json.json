@@ -1,0 +1,110 @@
+{
+  "report_id": "purchase_quantity_trend",
+
+  "facts": {
+    "kpis": {
+      "total_purchase_qty": 48000,
+      "total_issued_qty": 41200,
+      "current_stock": 6800,
+      "lowest_stock": 520,
+      "highest_stock": 9200
+    }
+  },
+
+  "charts": [
+    {
+      "type": "line",
+      "title": "Monthly Purchase Trend",
+      "x": "month",
+      "y": "total_purchase_qty",
+      "data": [
+        {"month": "2025-09", "total_purchase_qty": 4200},
+        {"month": "2025-10", "total_purchase_qty": 5000},
+        {"month": "2025-11", "total_purchase_qty": 6500},
+        {"month": "2025-12", "total_purchase_qty": 7800},
+        {"month": "2026-01", "total_purchase_qty": 8600},
+        {"month": "2026-02", "total_purchase_qty": 9200},
+        {"month": "2026-03", "total_purchase_qty": 6700}
+      ]
+    },
+
+    {
+      "type": "horizontal_bar",
+      "title": "Vendor Purchase Distribution",
+      "x": "total_purchase_qty",
+      "y": "vendor",
+      "data": [
+        {"vendor": "UltraCem Supplies", "total_purchase_qty": 18700},
+        {"vendor": "BuildMart Traders", "total_purchase_qty": 15700},
+        {"vendor": "SteelWorks Ltd", "total_purchase_qty": 13600}
+      ]
+    },
+
+    {
+      "type": "donut",
+      "title": "Vendor Market Share",
+      "dimension": "vendor",
+      "metric": "total_purchase_qty",
+      "data": [
+        {"vendor": "UltraCem Supplies", "total_purchase_qty": 18700, "percentage": 38.96},
+        {"vendor": "SteelWorks Ltd", "total_purchase_qty": 13600, "percentage": 28.33},
+        {"vendor": "BuildMart Traders", "total_purchase_qty": 15700, "percentage": 32.71}
+      ]
+    },
+
+    {
+      "type": "bar",
+      "title": "Department-wise Issuance",
+      "x": "department",
+      "y": "total_issued_qty",
+      "data": [
+        {"department": "Production", "total_issued_qty": 19200},
+        {"department": "Maintenance", "total_issued_qty": 10800},
+        {"department": "R&D", "total_issued_qty": 6000},
+        {"department": "Quality Control", "total_issued_qty": 5200}
+      ]
+    },
+
+    {
+      "type": "donut",
+      "title": "Store Stock Distribution",
+      "dimension": "store",
+      "metric": "current_stock",
+      "data": [
+        {"store": "Plant A Store", "current_stock": 3200, "percentage": 47.06},
+        {"store": "Plant B Store", "current_stock": 2100, "percentage": 30.88},
+        {"store": "Central Warehouse", "current_stock": 1500, "percentage": 22.06}
+      ]
+    },
+
+    {
+      "type": "bar",
+      "title": "Stock Level Range",
+      "x": "level_type",
+      "y": "quantity",
+      "data": [
+        {"level_type": "Minimum Stock", "quantity": 520},
+        {"level_type": "Current Stock", "quantity": 6800},
+        {"level_type": "Maximum Stock", "quantity": 9200}
+      ]
+    }
+  ],
+
+  "summary": "Procurement activity over the last seven months shows a steady increase in purchasing volumes, peaking in February before a slight decline in March. The organization has procured a total of 48,000 units of materials, of which 41,200 units have already been issued to departments. Current inventory levels stand at 6,800 units, indicating active consumption across operational units.",
+
+  "insights": [
+    "UltraCem Supplies is the leading vendor contributing nearly 39% of the total purchased quantity.",
+    "The Production department accounts for the largest share of material consumption with 19,200 units issued.",
+    "Plant A Store holds the largest share of inventory, representing approximately 47% of the total stock.",
+    "Procurement volumes show a strong upward trend from September to February before stabilizing in March."
+  ],
+
+  "recommendations": [
+    "Maintain adequate safety stock levels to avoid stockouts as purchasing demand increases.",
+    "Review vendor concentration risk since one supplier accounts for nearly 40% of total procurement.",
+    "Monitor production department consumption patterns to optimize inventory allocation.",
+    "Consider redistributing inventory between stores to balance stock availability."
+  ],
+
+  "narrative": "This report analyzes procurement activity, material issuance, and inventory distribution across the organization over the past seven months. The data indicates a gradual increase in procurement volumes driven primarily by operational demand from the Production department. Vendor participation remains moderately concentrated, with UltraCem Supplies serving as the primary supplier. Inventory distribution across stores shows that Plant A Store currently holds the largest stock share. Overall procurement trends suggest steady growth in material demand, requiring proactive inventory planning and vendor diversification strategies to maintain operational efficiency."
+}

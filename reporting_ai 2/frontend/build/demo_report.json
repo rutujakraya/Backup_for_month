@@ -1,0 +1,28 @@
+{
+  "report_title": "Procurement Purchase Trend Report",
+
+  "kpis": {
+    "total_purchase_qty": 48000,
+    "current_stock": 6800
+  },
+
+  "charts": [
+    {
+      "type": "line",
+      "title": "Monthly Purchase Trend",
+      "x": "month",
+      "y": "total_purchase_qty",
+      "data": [
+        {"month": "Sep", "total_purchase_qty": 4200},
+        {"month": "Oct", "total_purchase_qty": 5000},
+        {"month": "Nov", "total_purchase_qty": 6500},
+        {"month": "Dec", "total_purchase_qty": 7800},
+        {"month": "Jan", "total_purchase_qty": 8600},
+        {"month": "Feb", "total_purchase_qty": 9200},
+        {"month": "Mar", "total_purchase_qty": 6700}
+      ]
+    }
+  ],
+
+  "recommendation": "Maintain safety stock levels above 1000 units to prevent operational disruptions and ensure continuous material availability."
+}
